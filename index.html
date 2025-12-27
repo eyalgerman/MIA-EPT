@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+
+  <!-- Update these as needed -->
+  <meta name="description" content="MIA-EPT is a black-box membership inference attack for tabular diffusion models that infers membership via error prediction from released synthetic data.">
+  <meta name="keywords" content="MIA-EPT, membership inference attack, MIA, tabular data, diffusion models, synthetic data, privacy, black-box attack, MIDST">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>MIA-EPT — Membership Inference via Error Prediction for Tabular Data</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+
+  <!-- Favicon (replace with your own logo if you want) -->
+  <link rel="icon" href="./static/images/mia-ept-logo.png">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+
+<body>
+
+<!-- ░░░ Navbar ░░░ -->
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">More&nbsp;Research</a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="https://eyalgerman.github.io/lexi-mark-site/">LexiMark - 2025</a>
+          <a class="navbar-item" href="https://sagivantebi.github.io/tag-tab-site/">Tag&Tab&nbsp;- 2025</a>
+          <a class="navbar-item" href="https://eyalgerman.github.io/Tab-MIA/">Tab-MIA&nbsp;- 2025</a>
+          <!-- Add this page link once deployed -->
+          <!-- <a class="navbar-item" href="https://eyalgerman.github.io/MIA-EPT/">MIA-EPT&nbsp;- 2025</a> -->
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ░░░ Hero ░░░ -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+
+          <h1 class="title is-1 publication-title">
+            MIA-EPT: Membership Inference Attack<br>
+            via Error Prediction for Tabular Data
+          </h1>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=MB6doTkAAAAJ">Eyal&nbsp;German</a><sup>1*</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=_eJmvicAAAAJ">Daniel&nbsp;Samira</a><sup>1*</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=ruZDm9QAAAAJ">Yuval&nbsp;Elovici</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=k-J7GfgAAAAJ">Asaf&nbsp;Shabtai</a><sup>1</sup>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Ben-Gurion University of the Negev</span><br>
+            <span class="author-block"><sup>*</sup>Equal contribution</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+
+              <!-- Paper (arXiv) -->
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2509.13046" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+
+              <!-- Code -->
+              <span class="link-block">
+                <a href="https://github.com/eyalgerman/MIA-EPT" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+
+              <!-- MIDST competition -->
+              <span class="link-block">
+                <a href="https://vectorinstitute.github.io/MIDST/" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-trophy"></i></span>
+                  <span>MIDST Challenge</span>
+                </a>
+              </span>
+
+              <!-- Workshop acceptance (RSD @ AAAI'26) -->
+              <span class="link-block">
+                <a href="https://responsible-synthetic-data.github.io/" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-chalkboard-teacher"></i></span>
+                  <span>RSD @ AAAI’26</span>
+                </a>
+              </span>
+
+            </div>
+          </div>
+
+          <p class="is-size-6 has-text-grey" style="margin-top: 0.5rem;">
+            Accepted to the AAAI’26 Workshop on Shaping Responsible Synthetic Data in the Era of Foundation Models (RSD).
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ Teaser Image (PLACEHOLDER) ░░░ -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <figure class="image">
+        <!-- Replace with your teaser figure -->
+        <img src="./static/images/mia-ept_teaser.png" alt="MIA-EPT teaser figure (placeholder)" style="max-width:100%; height:auto;">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ Abstract ░░░ -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            <strong>MIA-EPT</strong> is a novel <em>black-box</em> membership inference attack designed for <em>tabular diffusion models</em>.
+            It constructs <em>error-based feature vectors</em> by masking and reconstructing attributes of target records, and infers membership
+            from how well attributes can be predicted using only the released synthetic data.
+          </p>
+          <p>
+            We validate MIA-EPT across multiple diffusion-based synthesizers, achieving AUC-ROC up to <strong>0.599</strong> and
+            <strong>TPR@10% FPR</strong> up to <strong>22.0%</strong> in internal tests, and <strong>2nd place</strong> in the MIDST 2025 Black-box Multi-Table track
+            (TPR@10% FPR = <strong>20.0%</strong>).
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ Method Overview ░░░ -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths has-text-centered">
+        <h2 class="title is-3">Method Overview</h2>
+        <div class="content has-text-justified">
+          <p>
+            MIA-EPT follows a shadow-model pipeline: train shadow diffusion models, train per-column attribute predictors on synthetic data,
+            extract structured error profiles for records, and train an attack classifier to predict membership.
+          </p>
+        </div>
+
+        <figure class="image">
+          <!-- Replace with Figure 1 from the paper -->
+          <img src="./static/images/mia-ept_pipeline.png" alt="MIA-EPT pipeline (placeholder for Figure 1)" style="max-width:100%; height:auto;">
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ Results ░░░ -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths has-text-centered">
+        <h2 class="title is-3">Results</h2>
+
+        <div class="content has-text-justified">
+          <p>
+            We evaluate MIA-EPT on diffusion-based tabular synthesizers (including single-table and multi-table settings) and report AUC-ROC
+            and TPR@10% FPR, matching the MIDST competition operating point.
+          </p>
+        </div>
+
+        <figure class="image">
+          <!-- Replace with your ROC curves figure(s) -->
+          <img src="./static/images/mia-ept_roc_tabddpm_1400w.png" alt="ROC with zoom — TabDDPM comparison" style="max-width:100%; height:auto;">
+          <img src="./static/images/mia-ept_roc_clavaddpm_1400w.png" alt="ROC with zoom — ClavaDDPM comparison" style="max-width:100%; height:auto;">
+        </figure>
+
+        <hr>
+
+        <h3 class="title is-4">Top-line Metrics (quick view)</h3>
+
+        <!-- Option A: Keep as HTML table (edit values as you like) -->
+        <table class="table is-striped is-hoverable is-fullwidth">
+          <thead>
+            <tr>
+              <th>Setting</th>
+              <th>Metric</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Internal evaluation</td>
+              <td>Best AUC-ROC</td>
+              <td><strong>0.599</strong></td>
+            </tr>
+            <tr>
+              <td>Internal evaluation</td>
+              <td>Best TPR@10% FPR</td>
+              <td><strong>22.0%</strong></td>
+            </tr>
+            <tr>
+              <td>MIDST 2025 (Black-box Multi-Table)</td>
+              <td>TPR@10% FPR</td>
+              <td><strong>20.0%</strong> (2nd place)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Option B: If you prefer an image for Table 1, uncomment and upload mia-ept_table1.png -->
+        <!--
+        <figure class="image">
+          <img src="./static/images/mia-ept_table1.png" alt="Table 1 (placeholder)" style="max-width:100%; height:auto;">
+        </figure>
+        <p class="has-text-grey is-size-7" style="margin-top:0.5rem;">
+          <strong>Image placeholder:</strong> replace <code>mia-ept_table1.png</code> with your Table 1 image.
+        </p>
+        -->
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ MIDST / Workshop ░░░ -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths has-text-centered">
+        <h2 class="title is-3">MIDST Competition</h2>
+        <div class="content has-text-justified">
+          <p>
+            MIA-EPT achieved <strong>2nd place</strong> in the MIDST 2025 Black-box Multi-Table track (TPR@10% FPR = 20.0%),
+            demonstrating measurable membership leakage in diffusion-based synthetic tabular data.
+          </p>
+        </div>
+
+        <div class="buttons is-centered">
+          <a class="button is-rounded is-dark" href="https://vectorinstitute.github.io/MIDST/">
+            <span class="icon"><i class="fas fa-trophy"></i></span>
+            <span>MIDST Website</span>
+          </a>
+          <a class="button is-rounded is-dark" href="https://github.com/VectorInstitute/MIDST">
+            <span class="icon"><i class="fab fa-github"></i></span>
+            <span>MIDST Repo</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ BibTeX ░░░ -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+<pre><code>@misc{german2025mia_ept,
+  title        = {MIA-EPT: Membership Inference Attack via Error Prediction for Tabular Data},
+  author       = {Eyal German and Daniel Samira and Yuval Elovici and Asaf Shabtai},
+  year         = {2025},
+  eprint       = {2509.13046},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.CR},
+  url          = {https://arxiv.org/abs/2509.13046}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a
+            <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">
+              Creative Commons Attribution-ShareAlike 4.0 International License
+            </a>.
+          </p>
+          <p>
+            Source code adapted from the <a href="https://github.com/nerfies/nerfies.github.io">nerfies project template</a>;
+            please keep a link back to this page if you reuse it.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
